@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const userDisplay = document.getElementById('kullaniciAdiGoster');
   const welcomeDisplay = document.getElementById('hosgeldinIsim');
+  const sidebarUser = document.getElementById('sidebarKullaniciAdi');
   const logoutBtn = document.getElementById('cikisBtn');
 
   if (userDisplay) {
@@ -41,6 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
     welcomeDisplay.textContent = activeUser || 'Oyuncu';
   }
 
+  if (sidebarUser) {
+    sidebarUser.textContent = activeUser || 'Oyuncu';
+  }
+
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
       localStorage.removeItem('obxr_oturum');
@@ -48,6 +53,31 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.replace('/');
       } else {
         alert('Yerel test: Oturum kapatıldı. Canlı sitede giriş sayfasına yönlendirilecek.');
+      }
+    });
+  }
+
+  const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+  sidebarLinks.forEach(link => {
+    const linkPath = link.getAttribute('href');
+    if (linkPath && currentPath.startsWith(linkPath)) {
+      link.classList.add('active');
+    }
+  });
+
+  const searchForm = document.getElementById('globalSearchForm');
+  const searchInput = document.getElementById('globalSearchInput');
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (query) {
+        if (!isLocal) {
+          window.location.href = '/oyunlar/?ara=' + encodeURIComponent(query);
+        } else {
+          alert('Aranan kelime: ' + query + ' (Canlı sitede /oyunlar/ sayfasında aranacak)');
+        }
       }
     });
   }
