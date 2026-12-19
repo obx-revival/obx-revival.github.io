@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentPath = window.location.pathname;
   const activeUser = localStorage.getItem('obxr_oturum');
 
-  // Üyelere özel klasörlerin listesi
   const uyeSayfalari = [
     '/anasayfa',
     '/arkadaslar',
@@ -17,15 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     '/takas'
   ];
 
-  // 1. Otomatik Oturum Yönlendirmeleri
   if (!isLocal) {
-    // Ana dizindeyse ve oturum açıksa -> /anasayfa/
     if ((currentPath === '/' || currentPath === '/index.html') && activeUser) {
       window.location.replace('/anasayfa/');
       return;
     }
 
-    // Üye sayfalarından birindeyse ve oturum kapalıysa -> /
     const uyeSayfasindaMi = uyeSayfalari.some(yol => currentPath.startsWith(yol));
     if (uyeSayfasindaMi && !activeUser) {
       window.location.replace('/');
@@ -33,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 2. Üye Paneli ve Alt Sayfalar Kullanıcı Adı / Çıkış İşlemleri
   const userDisplay = document.getElementById('kullaniciAdiGoster');
   const welcomeDisplay = document.getElementById('hosgeldinIsim');
   const logoutBtn = document.getElementById('cikisBtn');
@@ -57,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Log In (Giriş Yap) Açılır Penceresi (Modal)
   const loginBtn = document.querySelector('.btn-login');
   const loginModal = document.getElementById('loginModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
@@ -78,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Erkek / Kadın Buton Seçimi
   const genderBtns = document.querySelectorAll('.gender-btn');
   let selectedGender = '';
 
@@ -90,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Kayıt Formu Kontrolü
   const signupForm = document.querySelector('.signup-card form');
   if (signupForm) {
     signupForm.addEventListener('submit', (e) => {
@@ -120,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Giriş Formu Kontrolü
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
