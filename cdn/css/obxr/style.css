@@ -1,4 +1,4 @@
-
+/* Genel Sıfırlama ve Temel Yapı */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -14,6 +14,7 @@ body {
   min-height: 100vh;
 }
 
+/* Üst Deneme Sürümü Uyarı Bandı */
 .dev-banner {
   background-color: #f68802;
   color: #ffffff;
@@ -23,6 +24,7 @@ body {
   font-weight: bold;
 }
 
+/* Üst Menü (Navbar) */
 .navbar {
   background-color: #0074bd;
   color: #ffffff;
@@ -63,6 +65,7 @@ body {
   text-decoration: underline;
 }
 
+/* Üst Menü Arama Çubuğu */
 .navbar-search {
   display: flex;
   align-items: center;
@@ -95,6 +98,7 @@ body {
   text-decoration: underline;
 }
 
+/* Giriş / Çıkış Butonu */
 .btn-login {
   background-color: transparent;
   border: 1px solid #ffffff;
@@ -109,6 +113,7 @@ body {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
+/* Giriş / Kayıt Ana Bölümü (Hero Section) */
 .hero-section {
   background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), #1e272e;
   color: #ffffff;
@@ -135,6 +140,7 @@ body {
   color: #dcdde1;
 }
 
+/* Kayıt Formu Kartı */
 .signup-card {
   background-color: rgba(25, 25, 25, 0.88);
   padding: 25px 30px;
@@ -219,6 +225,7 @@ body {
   background-color: #00965e;
 }
 
+/* Hakkında ve Genel Tekli Kart Bölümleri */
 .about-section {
   background-color: #ffffff;
   max-width: 900px;
@@ -234,6 +241,7 @@ body {
   color: #0074bd;
 }
 
+/* Klasik Roblox Üye Paneli (Sol Yan Menü + İçerik Düzeni) */
 .dashboard-wrapper {
   display: flex;
   flex: 1;
@@ -266,20 +274,78 @@ body {
   margin-bottom: 6px;
 }
 
+/* Sol Yan Menü Çok Renkli Sekme Vurguları */
 .sidebar-menu a {
-  display: block;
-  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
   color: #191919;
   text-decoration: none;
   border-radius: 3px;
   font-size: 14px;
+  border-left: 4px solid transparent;
+  transition: background-color 0.15s;
 }
 
-.sidebar-menu a:hover,
-.sidebar-menu a.active {
-  background-color: #e3e3e3;
+.sidebar-menu a:hover {
+  background-color: #f0f0f0;
+}
+
+.sidebar-menu a.nav-anasayfa:hover,
+.sidebar-menu a.nav-anasayfa.active {
+  border-left-color: #0074bd;
   color: #0074bd;
-  font-weight: bold;
+  background-color: #eef7fc;
+}
+
+.sidebar-menu a.nav-profil:hover,
+.sidebar-menu a.nav-profil.active {
+  border-left-color: #00b06f;
+  color: #00b06f;
+  background-color: #eafaf3;
+}
+
+.sidebar-menu a.nav-arkadaslar:hover,
+.sidebar-menu a.nav-arkadaslar.active {
+  border-left-color: #f68802;
+  color: #f68802;
+  background-color: #fff5e8;
+}
+
+.sidebar-menu a.nav-avatar:hover,
+.sidebar-menu a.nav-avatar.active {
+  border-left-color: #9b59b6;
+  color: #9b59b6;
+  background-color: #f5eef8;
+}
+
+.sidebar-menu a.nav-takas:hover,
+.sidebar-menu a.nav-takas.active {
+  border-left-color: #e74c3c;
+  color: #e74c3c;
+  background-color: #fdedec;
+}
+
+.sidebar-menu a.nav-gruplar:hover,
+.sidebar-menu a.nav-gruplar.active {
+  border-left-color: #16a085;
+  color: #16a085;
+  background-color: #e8f8f5;
+}
+
+.sidebar-menu a.nav-blog:hover,
+.sidebar-menu a.nav-blog.active {
+  border-left-color: #2980b9;
+  color: #2980b9;
+  background-color: #ebf5fb;
+}
+
+.sidebar-menu a.nav-ayarlar:hover,
+.sidebar-menu a.nav-ayarlar.active {
+  border-left-color: #607d8b;
+  color: #607d8b;
+  background-color: #eceff1;
 }
 
 .dashboard-content {
@@ -303,6 +369,7 @@ body {
   padding-bottom: 8px;
 }
 
+/* Giriş Yap Açılır Pencere (Modal) Stilleri */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -366,6 +433,7 @@ body {
   background-color: #005f9e;
 }
 
+/* Alt Bilgi (Footer) */
 .footer {
   margin-top: auto;
   background-color: #ffffff;
@@ -402,6 +470,7 @@ body {
   line-height: 1.5;
 }
 
+/* Mobil Uyum (Küçük Ekranlar İçin) */
 @media (max-width: 768px) {
   .dashboard-wrapper {
     flex-direction: column;
