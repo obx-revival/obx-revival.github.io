@@ -13,7 +13,6 @@ body {
   min-height: 100vh;
 }
 
-/* Üst Uyarı Bandı */
 .dev-banner {
   background-color: #f68802;
   color: #ffffff;
@@ -23,7 +22,6 @@ body {
   font-weight: bold;
 }
 
-/* Üst Menü (Navbar) */
 .navbar {
   background-color: #0074bd;
   color: #ffffff;
@@ -75,7 +73,6 @@ body {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Ana İçerik ve Kayıt Kutusu */
 .hero-section {
   background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), #1e272e;
   color: #ffffff;
@@ -102,7 +99,6 @@ body {
   color: #dcdde1;
 }
 
-/* Kayıt Formu Kartı */
 .signup-card {
   background-color: rgba(25, 25, 25, 0.88);
   padding: 25px 30px;
@@ -183,7 +179,6 @@ body {
   background-color: #00965e;
 }
 
-/* Hakkında Bölümü */
 .about-section {
   background-color: #ffffff;
   max-width: 900px;
@@ -199,7 +194,6 @@ body {
   color: #0074bd;
 }
 
-/* Alt Bilgi (Footer) */
 .footer {
   margin-top: auto;
   background-color: #ffffff;
